@@ -1,10 +1,11 @@
+import os
 import mysql.connector
 import pandas as pd
 
 DB_CONFIG = {
     'host': 'localhost',
     'user': 'ecommerce_user',       # New user
-    'password': 'ecommerce123',     # New password
+    'password': os.environ['MYSQL_PASSWORD'],     # New password
     'database': 'ecommerce_analytics'
 }
 
@@ -17,7 +18,7 @@ def run_queries():
         print(f"❌ Connection error: {e}")
         print("\n💡 Make sure you have created the user and database:")
         print("   sudo mysql -u root -p")
-        print("   CREATE USER 'ecommerce_user'@'localhost' IDENTIFIED BY 'ecommerce123';")
+        print("   CREATE USER 'ecommerce_user'@'localhost' IDENTIFIED BY '<your_password>';")
         print("   GRANT ALL PRIVILEGES ON ecommerce_analytics.* TO 'ecommerce_user'@'localhost';")
         return
     

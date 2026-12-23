@@ -1,3 +1,4 @@
+import os
 import mysql.connector
 import pandas as pd
 import os
@@ -5,7 +6,7 @@ import os
 DB_CONFIG = {
     'host': 'localhost',
     'user': 'ecommerce_user',
-    'password': 'ecommerce123',
+    'password': os.environ['MYSQL_PASSWORD'],
     'database': 'ecommerce_analytics'
 }
 
